@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Face Swap</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Poster Face Swap</h1>
+        </header>
+
+        <main id="app">
+            <!-- Step 1: Select People Count -->
+            <section id="step-people" class="step active">
+                <h2>Quantas pessoas?</h2>
+                <div class="options">
+                    <button class="btn-option" onclick="app.setPeopleCount(1)">
+                        <span class="icon">👤</span>
+                        1 Pessoa
+                    </button>
+                    <button class="btn-option" onclick="app.setPeopleCount(2)">
+                        <span class="icon">👥</span>
+                        2 Pessoas
+                    </button>
+                </div>
+            </section>
+
+            <!-- Step 2: Capture Photos -->
+            <section id="step-camera" class="step">
+                <h2 id="camera-title">Tire a foto</h2>
+                <div class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                </div>
+
+                <div id="captured-photos" class="photos-preview">
+                    <!-- Captured photos preview -->
+                </div>
+
+                <div class="camera-controls">
+                    <button id="btn-capture" class="btn-primary" onclick="app.capturePhoto()">Tirar Foto</button>
+                    <button id="btn-split-capture" class="btn-secondary" onclick="app.captureSinglePhotoSplit()"
+                        style="display: none;">Foto Única (Dividir)</button>
+                    <button id="btn-next-step" class="btn-primary" onclick="app.goToPosterSelection()"
+                        style="display: none;">Escolher Poster</button>
+                    <button id="btn-swap-order" class="btn-secondary" onclick="app.swapPhotos()"
+                        style="display: none;">Trocar Posição</button>
+                </div>
+                <button class="btn-secondary" onclick="app.prevStep()">Voltar</button>
+            </section>
+
+            <!-- Step 3: Select Poster (Movie) -->
+            <section id="step-poster" class="step">
+                <h2>Escolha o Filme</h2>
+                <div id="poster-grid" class="grid">
+                    <!-- Movies will be injected here -->
+                </div>
+                <button class="btn-secondary" onclick="app.prevStep()">Voltar</button>
+            </section>
+
+            <!-- Step 4: Select Variation -->
+            <section id="step-variation" class="step">
+                <h2>Escolha uma Variação</h2>
+
+                <!-- Photo Preview for Variation Step -->
+                <div id="variation-photo-preview" class="photo-preview-container"
+                    style="display:none; margin-bottom: 20px;">
+                    <h3>Suas Fotos (Ordem Atual)</h3>
+                    <div id="variation-photos" class="photos-preview"></div>
+                    <button class="btn-secondary" onclick="app.swapPhotosInVariation()">Trocar Posição 🔁</button>
+                </div>
+
+                <!-- Toggle for Multiswap -->
+                <div id="multiswap-toggle-container" style="margin-bottom: 20px; text-align: center;">
+                    <label style="display: inline-flex; align-items: center; cursor: pointer; color: white;">
+                        <input type="checkbox" id="use-multiswap"
+                            style="margin-right: 10px; width: 20px; height: 20px;">
+                        Usar Multiswap (Experimental - Sem corte manual)
+                    </label>
+                </div>
+
+                <div id="variations-grid" class="grid">
+                    <!-- Variations will be injected here -->
+                </div>
+                <button class="btn-secondary" onclick="app.prevStep()">Voltar</button>
+            </section>
+
+            <!-- Step 5: Result -->
+            <section id="step-result" class="step">
+                <h2>Seu Poster</h2>
+                <div class="result-container">
+                    <img id="result-image" src="" alt="Resultado">
+                    <div id="loading" class="loading" style="display:none;">Processando...</div>
+                </div>
+                <div class="controls">
+                    <button class="btn-primary" onclick="app.reset()">Novo Poster</button>
+                    <a id="download-link" class="btn-secondary" href="#" download="poster.png">Baixar</a>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
